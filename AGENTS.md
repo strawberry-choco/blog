@@ -54,14 +54,32 @@ The repository root is passed to Quartz as the content directory, so **every
 page; adding another root-level file adds another root-level page.
 
 `ignorePatterns` in `quartz.config.yaml` currently excludes `private`,
-`templates`, `.obsidian`, `README.md`, `AGENTS.md` and `.workbuddy`. A new
-non-content Markdown file at the root must be added to that list, otherwise it
-ships as a public page. `.workbuddy/` is listed because it holds local agent
-notes that are Markdown too.
+`templates`, `.obsidian`, `README.md`, `AGENTS.md`.
+A new non-content Markdown file at the root must be added to that list,
+otherwise it ships as a public page.
 
 Note that `ignorePatterns` **replaces** Quartz's default value instead of
 merging with it, which is why the three defaults are repeated in the file. Keep
 all entries together when editing.
+
+## The home page article list is written by hand
+
+`index.md` lists every article newest first as plain Markdown links, because
+Quartz has no way to render a *filtered* page list inside a Markdown body:
+
+- `PageList` only exists on generated pages — `@quartz-community/folder-page`
+  (that is what `/articles` is) and `@quartz-community/tag-page`.
+- `@quartz-community/recent-notes` is a layout component, not body content. Its
+  default filter is `() => true`, so on a vault like this one it would also list
+  `about-me.md` and the home page, and narrowing it to `articles/` needs a
+  `filter` function in `quartz.ts` — a file this repo deliberately does not have.
+
+So when an article is added, insert its line into `index.md` in date order.
+`/articles` regenerates itself and needs no maintenance.
+
+Sorting by date depends on `defaultDateType`, which the config sets to
+`created` (see the comment there). Keep it: the `modified` date comes from git,
+and one commit touched every article, so `modified` ordering collapses.
 
 ## Frontmatter rules
 

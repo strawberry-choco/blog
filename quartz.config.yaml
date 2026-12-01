@@ -16,9 +16,8 @@ configuration:
   analytics: null
   # The vault is the repository root now, so anything listed here stays offline.
   # The first three are Quartz's own defaults; README and AGENTS are added
-  # because a stray root-level .md would otherwise be published as a page, and
-  # .workbuddy holds local agent notes. Lists replace the default value rather
-  # than merging, hence the repetition.
+  # because a stray root-level .md would otherwise be published as a page.
+  # Lists replace the default value rather than merging, hence the repetition.
   ignorePatterns:
     - private
     - templates
@@ -32,3 +31,12 @@ plugins:
   # backlinks and the table of contents are inherited from the defaults.
   - source: "@quartz-community/graph"
     enabled: false
+
+  # Frontmatter `date` is read as the *created* date; the *modified* date comes
+  # from git, and the "migrate to use quartz" commit touched every article, so
+  # all six share 2026-12-01. Lists sort by defaultDateType (default: modified),
+  # which would collapse them into one date and tie-break alphabetically.
+  # Sorting and displaying the creation date gives publication order instead.
+  - source: "@quartz-community/created-modified-date"
+    options:
+      defaultDateType: created
