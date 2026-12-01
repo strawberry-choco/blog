@@ -1,0 +1,136 @@
+# AGENTS.md
+
+Notes for AI agents (and future humans) working on this repository.
+
+## What this repository is
+
+The source of a personal blog. Two tools read the same Markdown files:
+
+- **Obsidian** — the author's editor. The repository root *is* the vault.
+- **Quartz 5** — the static site generator that publishes those files.
+
+The Markdown files are the single source of truth for both. Apart from the
+Quartz config and one CI workflow, there is no code here: no templates, no
+theme, no build step.
+
+## Quartz 5 runs only in CI — do not install it locally
+
+Quartz is **not installed in this repository and must not be installed in it**.
+There is deliberately no `package.json`, no lockfile, no `node_modules/`, no
+`quartz/` directory and no `public/` directory.
+
+The site is built by `.github/workflows/deploy.yml`, which checks out the repo
+and calls `quartz-community/action@v1` with `directory: .`. That action brings
+its own Quartz 5 installation.
+
+Consequences for agents:
+
+- Do not run `npx quartz`, `npm install`, `npm create quartz`, or add a
+  `package.json` / lockfile so that a local preview works.
+- Do not vendor Quartz, copy theme files in, or "fix" the missing install.
+- Do not commit `public/` or `.quartz-cache/`; both are gitignored on purpose.
+- There is no way to render the site locally. When a change has to be verified,
+  check that the Markdown/YAML parses and reason about the config; the real
+  verification is the Action run after pushing to `master`.
+
+## Folder structure
+
+```
+.
+├── index.md                 # home page   → /blog/
+├── about-me.md              #             → /blog/about-me
+├── articles/                # one file per post → /blog/articles/<filename>
+├── quartz.config.yaml       # Quartz 5 config, extends: default
+├── AGENTS.md                # this file, not published
+├── .github/workflows/deploy.yml
+├── .obsidian/               # vault settings, partly gitignored
+└── .gitignore
+```
+
+## What gets published
+
+The repository root is passed to Quartz as the content directory, so **every
+`.md` file outside `ignorePatterns` becomes a page**. `index.md` is the home
+page; adding another root-level file adds another root-level page.
+
+`ignorePatterns` in `quartz.config.yaml` currently excludes `private`,
+`templates`, `.obsidian`, `README.md`, `AGENTS.md` and `.workbuddy`. A new
+non-content Markdown file at the root must be added to that list, otherwise it
+ships as a public page. `.workbuddy/` is listed because it holds local agent
+notes that are Markdown too.
+
+Note that `ignorePatterns` **replaces** Quartz's default value instead of
+merging with it, which is why the three defaults are repeated in the file. Keep
+all entries together when editing.
+
+## Frontmatter rules
+
+`title` and `date` are load-bearing; everything else is optional.
+
+- **`title`** — required for every page. Filenames are URL slugs
+  (`why-is-rxjs-unreadable.md`), and Quartz falls back to the *filename* when
+  `title` is missing, which would publish "why-is-rxjs-unreadable" as a heading.
+- **`date`** — required for articles, `YYYY-MM-DD`. Quartz falls back to the
+  Git commit date when it is absent, and the `migrate to use quartz` commit
+  touched every article, so all posts would collapse to that one date.
+- **`description`** — optional, used only for `<meta name="description">` and
+  link previews. Currently set on `index.md` only.
+
+Do not add an `# H1` to the body of a page. Quartz already renders the
+frontmatter `title` as the page heading; a second one duplicates the title and
+pollutes the table of contents.
+
+### The Properties block is not a frontmatter problem
+
+Obsidian draws the YAML frontmatter as a "Properties" table at the top of a
+note. That is a *view* setting, not content: `.obsidian/app.json` sets
+`"propertiesInDocument": "hidden"` so notes open as plain text.
+
+Quartz never renders frontmatter as a block — it only reads the fields. So when
+someone asks to get rid of "that properties section", change the Obsidian
+setting; **do not delete the frontmatter**, which would break titles and dates
+on the published site.
+
+## URLs and links
+
+- `baseUrl` is `strawberry-choco.github.io/blog`: this is a GitHub *project*
+  page, so every URL lives under `/blog`. Quartz prepends that prefix itself.
+  Never hardcode `/blog` in a link or in `baseUrl` itself.
+- Internal links are plain Markdown links, no wikilinks. Sibling files use a
+  relative, extension-less path (`./defining-boundaries`); top-level pages use a
+  root-absolute path (`/articles`, `/about-me`).
+- Filenames are the URL, so renaming an article breaks inbound links. If a file
+  must be renamed, add `aliases` (redirects) or keep the old name.
+
+## Obsidian settings in the repo
+
+`.obsidian/` is committed selectively, because these files decide how notes,
+links and attachments are written:
+
+- **Tracked:** `app.json`, `appearance.json`, `core-plugins.json`.
+- **Ignored:** `workspace.json` (pane layout, conflicts constantly),
+  `graph.json`, `plugins/`, caches, `.trash/`.
+
+Do not commit layout state, and do not flip `propertiesInDocument` back to
+`visible` or `source` "to make properties reachable" — the sidebar Properties
+view still works with them hidden.
+
+## Quartz config touchpoints
+
+`quartz.config.yaml` is intentionally small and inherits everything else from
+`default`. Things that are deliberate, not oversights:
+
+- `analytics: null` — no third-party scripts on the site.
+- `pageTitleSuffix: ""` — no "| Strawberry Choco's blog" appended to titles.
+- The graph plugin is disabled (`@quartz-community/graph`), because a blog is
+  read top to bottom rather than browsed as a digital garden. Explorer, search,
+  backlinks and the table of contents come from the defaults.
+
+## Editing style
+
+- Articles live in `articles/`, are written in English, and open with a
+  `> [!info]` callout noting the original publication when they are cross-posts.
+- Code fences are annotated with a language (`typescript`, `bash`, ...).
+- External links are absolute URLs; internal links follow the rules above.
+- Keep commit-sized changes focused; the site rebuilds on every push to
+  `master`.

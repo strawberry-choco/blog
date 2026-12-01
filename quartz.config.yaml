@@ -15,14 +15,16 @@ configuration:
   # The default config points at Plausible; null keeps third-party scripts off.
   analytics: null
   # The vault is the repository root now, so anything listed here stays offline.
-  # The first three are Quartz's own defaults; README is added because a stray
-  # root-level .md would otherwise be published as a page. Lists replace the
-  # default value rather than merging, hence the repetition.
+  # The first three are Quartz's own defaults; README and AGENTS are added
+  # because a stray root-level .md would otherwise be published as a page, and
+  # .workbuddy holds local agent notes. Lists replace the default value rather
+  # than merging, hence the repetition.
   ignorePatterns:
     - private
     - templates
     - .obsidian
     - README.md
+    - AGENTS.md
 
 plugins:
   # Quartz ships as a digital garden, with a graph view in the right sidebar.
