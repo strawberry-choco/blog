@@ -1,0 +1,32 @@
+# Quartz 5 site configuration.
+#
+# Anything not listed here is inherited from Quartz's defaults, so this file
+# stays small on purpose. Only edit what you actually want to be different.
+# Reference: https://quartz.jzhao.xyz/configuration
+
+extends: default
+
+configuration:
+  pageTitle: "Strawberry Choco's blog"
+  pageTitleSuffix: ""
+  # No protocol, no trailing slash. The /blog subpath is part of the address
+  # because this is a project site: strawberry-choco.github.io/blog
+  baseUrl: "strawberry-choco.github.io/blog"
+  # The default config points at Plausible; null keeps third-party scripts off.
+  analytics: null
+  # The vault is the repository root now, so anything listed here stays offline.
+  # The first three are Quartz's own defaults; README is added because a stray
+  # root-level .md would otherwise be published as a page. Lists replace the
+  # default value rather than merging, hence the repetition.
+  ignorePatterns:
+    - private
+    - templates
+    - .obsidian
+    - README.md
+
+plugins:
+  # Quartz ships as a digital garden, with a graph view in the right sidebar.
+  # A blog is read top to bottom, so the graph goes away. Explorer, search,
+  # backlinks and the table of contents are inherited from the defaults.
+  - source: "@quartz-community/graph"
+    enabled: false

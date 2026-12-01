@@ -3,13 +3,8 @@ title: Defining Boundaries
 date: 2022-12-21
 ---
 
-# Defining Boundaries
-
-<Badge type="info" text="published on 2022-12-21" />
-
-::: info
-Cross posted from the [Cloudflight engineering blog](https://engineering.cloudflight.io/defining-boundaries).
-:::
+> [!info]
+> Cross posted from the [Cloudflight engineering blog](https://engineering.cloudflight.io/defining-boundaries).
 
 Managing complexity is a discipline on its own, and many books have been written about it. Regardless of which ones you mastered, compartmentalization of impact will always be on the top list. Let's say we have a very big code base, and we want to do some changes there. We did the change and now something somewhere else is broken. Without proper compartmentalization, any adaptions in code can break any other part of the codebase. Imagine the horror: We would need to test every possible combination our software is used to make sure nothing is broken. Not only that, the confidence to refactor is lost and nobody dares to touch existing code anymore. For this very reason, we need to break up code into smaller pieces and set boundaries between them.
 

@@ -3,13 +3,8 @@ title: Cutting the Folder Structure
 date: 2022-12-29
 ---
 
-# Cutting the Folder Structure
-
-<Badge type="info" text="published on 2022-12-29" />
-
-::: info
-Cross posted from the [Cloudflight engineering blog](https://engineering.cloudflight.io/cutting-the-folder-structure).
-:::
+> [!info]
+> Cross posted from the [Cloudflight engineering blog](https://engineering.cloudflight.io/cutting-the-folder-structure).
 
 How to organize the files can be quite confusing when starting in programming, especially when the code base grows and the existing structure cannot manage that much content anymore.
 

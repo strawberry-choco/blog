@@ -3,13 +3,8 @@ title: You might not want Rxjs
 date: 2023-02-10
 ---
 
-# You might not want Rxjs
-
-<Badge type="info" text="published on 2023-02-10" />
-
-::: info
-Cross posted from the [Cloudflight engineering blog](https://engineering.cloudflight.io/you-might-not-want-rxjs).
-:::
+> [!info]
+> Cross posted from the [Cloudflight engineering blog](https://engineering.cloudflight.io/you-might-not-want-rxjs).
 
 State management solutions are usually tied to some change propagation mechanism. This comes from what the framework supports most of the time. So for Angular, it would be Rxjs and the composition API for Vue.js. React does not directly enforce a solution onto you, thus leaving a lot of room of exploration to the user. The most popular ones are nonetheless written with Rxjs.
 

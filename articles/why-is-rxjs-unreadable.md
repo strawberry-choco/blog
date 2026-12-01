@@ -3,13 +3,8 @@ title: Why is Rxjs unreadable?
 date: 2022-08-16
 ---
 
-# Why is Rxjs unreadable?
-
-<Badge type="info" text="published on 2022-08-16" />
-
-::: info
-Cross posted from the [Cloudflight engineering blog](https://engineering.cloudflight.io/food-for-thought-why-is-rxjs-unreadable).
-:::
+> [!info]
+> Cross posted from the [Cloudflight engineering blog](https://engineering.cloudflight.io/food-for-thought-why-is-rxjs-unreadable).
 
 RxJS has become quite popular in the frontend field, and a lot of people use it in combination with React and VueJS. Nonetheless, fully diving into the reactive approach of RxJS can yield a lot of unreadable code. Let's explore why that is the case.
 

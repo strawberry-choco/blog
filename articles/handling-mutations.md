@@ -3,17 +3,11 @@ title: Handling Mutations
 date: 2023-01-03
 ---
 
-# Handling Mutations
+> [!info]
+> Cross posted from the [Cloudflight engineering blog](https://engineering.cloudflight.io/handling-mutations).
 
-<Badge type="info" text="published on 2023-01-03" />
-
-::: info
-Cross posted from the [Cloudflight engineering blog](https://engineering.cloudflight.io/handling-mutations).
-:::
-
-::: info
-Required reading: [Defining Boundaries](./defining-boundaries.html)
-:::
+> [!info]
+> Required reading: [Defining Boundaries](./defining-boundaries)
 
 ![Mootations](https://user-images.githubusercontent.com/20382692/224535358-240369ff-b32d-4780-a469-b7f690d9f8af.gif)
 
@@ -47,7 +41,7 @@ modifyData(data);
 
 What we see here is reading the property `foo` does not always give us the same result. This is especially painful for programs with concurrent execution, since the business logic might require certain conditions to be fulfilled.
 
-The modification of the data structure happens somewhere else in the code base. In the example, it is right below our call to `doSomething` but in reality, it can be somewhere else we do not know. Of course, the code above violates [the boundaries](./defining-boundaries.html).
+The modification of the data structure happens somewhere else in the code base. In the example, it is right below our call to `doSomething` but in reality, it can be somewhere else we do not know. Of course, the code above violates [the boundaries](./defining-boundaries).
 
 ## Inspirations
 
