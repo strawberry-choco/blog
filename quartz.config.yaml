@@ -27,6 +27,7 @@ configuration:
     - AGENTS.md
     # Internal working notes: product truth for the site itself, not an article.
     - PRODUCT.md
+    - DESIGN.md
 
   # Download the Google Fonts once at build time and serve them from /blog,
   # rather than asking every reader to fetch them from fonts.googleapis.com.
