@@ -126,6 +126,35 @@ html[saved-theme="dark"] ::selection {
   color: #161616;
 }
 
+/* Quartz's component CSS sizes the two icon buttons itself: a fixed 20×32 box
+   with the icon absolutely positioned inside it. That works while the box is
+   empty, but the skin adds a border and padding, and the padding box ends up
+   ~0px wide, so the icon spills over the right edge. Give them a square box
+   and put the icon back in flow so the button can contain what it holds. */
+.page-header > header .darkmode,
+.page-header > header .readermode {
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  justify-content: center;
+}
+
+.page-header > header .darkmode svg,
+.page-header > header .readermode svg {
+  position: static;
+  top: auto;
+  /* the base rule paints the icon with a fixed fill; currentColor lets the
+     hover state recolor it along with the label */
+  fill: currentColor;
+  stroke: currentColor;
+}
+
+/* the search button ships at width:100% for a sidebar; in the header row it
+   should be exactly as wide as its icon and label */
+.page-header > header .search-button {
+  width: auto;
+}
+
 .page-header > header .search-button p {
   margin: 0;
   font: inherit;
@@ -549,7 +578,14 @@ body[data-slug="index"] .markdown-preview-view > .el-p:last-of-type {
 
 /* ---------- footer ---------- */
 
+/* Quartz pins the footer to min-width/max-width: 100% at higher specificity
+   than this rule can reach, so the 1160px below is a ceiling it never hits.
+   With the default content-box, those 100% plus this padding make the footer
+   wider than the viewport and every page gains a horizontal scrollbar.
+   border-box makes the padding part of the 100%, which is the only change;
+   the strip still runs edge to edge. */
 #quartz-body > footer {
+  box-sizing: border-box;
   max-width: 1160px;
   margin: 0 auto;
   padding: 1.4rem 2rem 2rem;
@@ -615,9 +651,9 @@ body[data-slug="index"] .markdown-preview-view > .el-p:last-of-type {
     display: none;
   }
 
-  .page-header > header .search-button,
-  .page-header > header .darkmode,
-  .page-header > header .readermode {
+  /* the label is gone at this size, so the search button becomes a square too;
+     the other two are already square and need no padding of their own */
+  .page-header > header .search-button {
     min-height: 2rem;
     padding: 0.25rem 0.4rem;
   }
