@@ -107,6 +107,12 @@ plugins:
       position: header
       priority: 35
 
+  # Quartz prints frontmatter as an Obsidian-style "Properties" table above the
+  # body. The zine has no room for it: the description is already the opening
+  # paragraph, and the date is already in the article header.
+  - source: "@quartz-community/note-properties"
+    enabled: false
+
   # The default footer points at Quartz's own GitHub and Discord. Keep the
   # colophon, but send the links to the author instead.
   - source: "@quartz-community/footer"
