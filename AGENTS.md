@@ -69,10 +69,12 @@ The site is set as a risograph zine. The tokens live in `quartz.config.yaml`;
   once at build time (`configuration.fonts.fontOrigin: selfHosted`), so the
   site makes no request to Google.
 - **Frame.** Home and article pages use Quartz's `full-width` frame: one
-  column, no sidebars. `page-title`, `search`, `darkmode` and `reader-mode`
-  move into the header row; the `/articles` folder page keeps the default
-  frame and the explorer. Do not delete those layout overrides: without them,
-  the full-width frame has no site title or theme control.
+  column, no sidebars. `page-title`, `search` and `darkmode` move into the
+  header row; the `/articles` folder page keeps the default frame and the
+  explorer. Do not delete those layout overrides: without them, the full-width
+  frame has no site title or theme control. `reader-mode` is **not** enabled:
+  its only effect in Quartz 5 is fading the sidebars, and this frame has none,
+  so the button changed nothing.
 - **Home.** `index.md`'s title is the masthead. The line `Contents` is styled
   into the contents heading; the list below becomes a two-column, numbered
   sheet. The row numbers are CSS counters over the list itself (01 upward), so

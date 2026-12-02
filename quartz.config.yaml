@@ -102,10 +102,12 @@ plugins:
     layout:
       position: header
       priority: 30
-  - source: "@quartz-community/reader-mode"
-    layout:
-      position: header
-      priority: 35
+  # reader-mode is gone on purpose. Quartz 5 ships it as one rule: on click it
+  # sets html[reader-mode="on"], and the only CSS behind that flag fades
+  # .sidebar.left / .sidebar.right. The full-width frame has no sidebars, and
+  # the one page that has them (/articles, default frame) does not render the
+  # button, so it was a control that changed nothing. To bring it back, add the
+  # plugin here and write the flag's effect in custom.scss yourself.
 
   # Quartz prints frontmatter as an Obsidian-style "Properties" table above the
   # body. The zine has no room for it: the description is already the opening

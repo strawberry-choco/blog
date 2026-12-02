@@ -100,8 +100,7 @@ html[saved-theme="dark"] ::selection {
 }
 
 .page-header > header .search-button,
-.page-header > header .darkmode,
-.page-header > header .readermode {
+.page-header > header .darkmode {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
@@ -119,28 +118,25 @@ html[saved-theme="dark"] ::selection {
 }
 
 .page-header > header .search-button:hover,
-.page-header > header .darkmode:hover,
-.page-header > header .readermode:hover {
+.page-header > header .darkmode:hover {
   border-color: var(--dark);
   background: var(--tertiary);
   color: #161616;
 }
 
-/* Quartz's component CSS sizes the two icon buttons itself: a fixed 20×32 box
-   with the icon absolutely positioned inside it. That works while the box is
-   empty, but the skin adds a border and padding, and the padding box ends up
-   ~0px wide, so the icon spills over the right edge. Give them a square box
-   and put the icon back in flow so the button can contain what it holds. */
-.page-header > header .darkmode,
-.page-header > header .readermode {
+/* Quartz's component CSS sizes this button itself: a fixed 20×32 box with the
+   icon absolutely positioned inside it. That works while the box is empty, but
+   the skin adds a border and padding, and the padding box ends up ~0px wide,
+   so the icon spills over the right edge. Give it a square box and put the
+   icon back in flow so the button can contain what it holds. */
+.page-header > header .darkmode {
   width: 2rem;
   height: 2rem;
   padding: 0;
   justify-content: center;
 }
 
-.page-header > header .darkmode svg,
-.page-header > header .readermode svg {
+.page-header > header .darkmode svg {
   position: static;
   top: auto;
   /* the base rule paints the icon with a fixed fill; currentColor lets the
@@ -652,7 +648,7 @@ body[data-slug="index"] .markdown-preview-view > .el-p:last-of-type {
   }
 
   /* the label is gone at this size, so the search button becomes a square too;
-     the other two are already square and need no padding of their own */
+     the dark-mode button is already square and needs no padding of its own */
   .page-header > header .search-button {
     min-height: 2rem;
     padding: 0.25rem 0.4rem;
