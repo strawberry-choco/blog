@@ -17,7 +17,9 @@ theme, no build step.
 
 Quartz is **not installed in this repository and must not be installed in it**.
 There is deliberately no `package.json`, no lockfile, no `node_modules/`, no
-`quartz/` directory and no `public/` directory.
+vendored `quartz/` copy and no `public/` directory. The only files under
+`quartz/` are the sanctioned `styles/custom.scss` and, if ever needed,
+`static/` assets.
 
 The site is built by `.github/workflows/deploy.yml`, which checks out the repo
 and calls `quartz-community/action@v1` with `directory: .`. That action brings
@@ -33,6 +35,55 @@ Consequences for agents:
   check that the Markdown/YAML parses and reason about the config; the real
   verification is the Action run after pushing to `master`.
 
+### The two paths the action copies in
+
+"Don't vendor the theme" is not the same as "don't style the site". Before
+building, the action copies two paths from this repository over Quartz's own if
+they exist:
+
+- `quartz/styles/custom.scss` — custom styles. Quartz 5 has **no** `customCss`
+  config key, so this file is the only way to reach CSS the theme config cannot
+  express.
+- `quartz/static/` — the favicon (`icon.png`), the default social image
+  (`og-image.png`), and other files served from `/static/`.
+
+These are sanctioned extension points, not vendoring: they are your files, they
+are two known paths, and they need no install. Everything else under `quartz/`
+is still off-limits, because the action ignores it and it would drift from the
+Quartz release it was copied from.
+
+Reach for `quartz.config.yaml` first — `theme.colors`, `theme.typography`,
+`theme.fontOrigin`, plugin options and `layout` cover most of what you want.
+Use `custom.scss` when the config genuinely cannot express the change, and keep
+it small enough to re-verify by reading it.
+
+### The visual world: Two-Ink Press
+
+The site is set as a risograph zine. The tokens live in `quartz.config.yaml`;
+`quartz/styles/custom.scss` turns them into the page.
+
+- **Palette.** Paper `#f7f2e6`, riso blue `#0057b8`, riso magenta `#ef2e8b`;
+  dark mode is night paper `#131416` with the same two inks. No third hue.
+- **Type.** Bricolage Grotesque for titles and headings, Source Serif 4 for the
+  reading column, DM Mono for meta, counters and code. Fonts are downloaded
+  once at build time (`configuration.fonts.fontOrigin: selfHosted`), so the
+  site makes no request to Google.
+- **Frame.** Home and article pages use Quartz's `full-width` frame: one
+  column, no sidebars. `page-title`, `search`, `darkmode` and `reader-mode`
+  move into the header row; the `/articles` folder page keeps the default
+  frame and the explorer. Do not delete those layout overrides: without them,
+  the full-width frame has no site title or theme control.
+- **Home.** `index.md`'s title is the masthead. The line `Contents` is styled
+  into the contents heading; the list below becomes a two-column, numbered
+  sheet. The row numbers are CSS counters over the list itself (01 upward), so
+  adding or removing an essay needs no other edit.
+- **Article.** The title is set uppercase with a two-plate misregistration
+  (`text-shadow`), the first paragraph gets a magenta drop cap, and callouts
+  read as printed provenance notes. These are CSS-only; the Markdown stays
+  plain.
+- **No local render.** The preview in `.impeccable/port-preview/` is a DOM
+  stand-in for reasoning, not a build. The Action is the verification.
+
 ## Folder structure
 
 ```
@@ -41,6 +92,8 @@ Consequences for agents:
 ├── about-me.md              #             → /blog/about-me
 ├── articles/                # one file per post → /blog/articles/<filename>
 ├── quartz.config.yaml       # Quartz 5 config, extends: default
+├── quartz/styles/custom.scss # the Two-Ink Press skin (copied by the action)
+├── PRODUCT.md               # product truth for the site, not published
 ├── AGENTS.md                # this file, not published
 ├── .github/workflows/deploy.yml
 ├── .obsidian/               # vault settings, partly gitignored
@@ -54,7 +107,7 @@ The repository root is passed to Quartz as the content directory, so **every
 page; adding another root-level file adds another root-level page.
 
 `ignorePatterns` in `quartz.config.yaml` currently excludes `private`,
-`templates`, `.obsidian`, `README.md`, `AGENTS.md`.
+`templates`, `.obsidian`, `.impeccable`, `README.md`, `AGENTS.md`, `PRODUCT.md`.
 A new non-content Markdown file at the root must be added to that list,
 otherwise it ships as a public page.
 
@@ -74,8 +127,10 @@ Quartz has no way to render a *filtered* page list inside a Markdown body:
   `about-me.md` and the home page, and narrowing it to `articles/` needs a
   `filter` function in `quartz.ts` — a file this repo deliberately does not have.
 
-So when an article is added, insert its line into `index.md` in date order.
-`/articles` regenerates itself and needs no maintenance.
+So when an article is added, insert its line into `index.md` in date order and
+stop there: the numbering comes from the list, and `/articles` regenerates
+itself. Nothing on the home page states a total, deliberately — the archive is
+expected to keep growing.
 
 Sorting by date depends on `defaultDateType`, which the config sets to
 `created` (see the comment there). Keep it: the `modified` date comes from git,

@@ -22,8 +22,54 @@ configuration:
     - private
     - templates
     - .obsidian
+    - .impeccable
     - README.md
     - AGENTS.md
+    # Internal working notes: product truth for the site itself, not an article.
+    - PRODUCT.md
+
+  # Download the Google Fonts once at build time and serve them from /blog,
+  # rather than asking every reader to fetch them from fonts.googleapis.com.
+  # This keeps the site self-contained without a local Quartz install.
+  fonts:
+    fontOrigin: selfHosted
+
+  # Two-Ink Press: cheap paper, one magenta plate, one blue plate.
+  # `custom.scss` turns these tokens into the masthead, rules and stickers.
+  theme:
+    cdnCaching: false
+    typography:
+      header:
+        name: Bricolage Grotesque
+        weights: [600, 700, 800]
+      body:
+        name: Source Serif 4
+        weights: [400, 600]
+        includeItalic: true
+      code:
+        name: DM Mono
+        weights: [400, 500]
+    colors:
+      lightMode:
+        light: "#f7f2e6" # paper
+        lightgray: "#d3c5ad" # rules
+        gray: "#7a7062" # secondary text
+        darkgray: "#4b4740" # body
+        dark: "#161616" # headings and ink
+        secondary: "#0057b8" # riso blue, links
+        tertiary: "#ef2e8b" # riso magenta, hover
+        highlight: "rgba(239, 46, 139, 0.12)"
+        textHighlight: "#ffd9ea"
+      darkMode:
+        light: "#131416" # night paper
+        lightgray: "#3a3b40"
+        gray: "#948b7c"
+        darkgray: "#bcb4a6"
+        dark: "#f2ebdd"
+        secondary: "#71a8ff"
+        tertiary: "#ff79bd"
+        highlight: "rgba(255, 121, 189, 0.16)"
+        textHighlight: "#3a1a2b"
 
 plugins:
   # Quartz ships as a digital garden, with a graph view in the right sidebar.
@@ -40,3 +86,39 @@ plugins:
   - source: "@quartz-community/created-modified-date"
     options:
       defaultDateType: created
+
+  # The full-width frame has no left sidebar, so the site title, search and
+  # theme controls move into the header row. Without this they would simply
+  # disappear from home and article pages.
+  - source: "@quartz-community/page-title"
+    layout:
+      position: header
+      priority: 10
+  - source: "@quartz-community/search"
+    layout:
+      position: header
+      priority: 20
+  - source: "@quartz-community/darkmode"
+    layout:
+      position: header
+      priority: 30
+  - source: "@quartz-community/reader-mode"
+    layout:
+      position: header
+      priority: 35
+
+  # The default footer points at Quartz's own GitHub and Discord. Keep the
+  # colophon, but send the links to the author instead.
+  - source: "@quartz-community/footer"
+    options:
+      links:
+        GitHub: https://github.com/strawberry-choco
+        Discord Community: null
+
+# Read pages get one calm column, as in the Two-Ink Press specimen. The
+# /articles folder page keeps the default frame and the explorer, so the
+# archive still has a place to browse.
+layout:
+  byPageType:
+    content:
+      template: full-width
