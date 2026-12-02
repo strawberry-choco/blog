@@ -261,6 +261,14 @@ Everything is a printed element: stamped, ruled, or set in type. Controls are sq
 ### Inputs / Fields
 Nothing is styled as a form on the public site; search is a Quartz modal that inherits the theme tokens. If an input is ever added: 1px Rule stroke, Paper background, square corners, DM Mono label above, and a 2px Riso Blue focus outline — never a glow or a filled field.
 
+### Cursor
+The pointer is a stamp, not an arrow, and it carries the same misregistration as the titles at 1px scale.
+- **Idle:** an 8px square of Ink with the Riso Magenta plate 2px low and right, its hot spot at the stamp's centre. Body, headings, code, everything the page does not name otherwise.
+- **Link:** the stamp grows to 10px and the plates swap — Riso Magenta in front, Riso Blue behind. Anchors, buttons, the header controls, folder rows.
+- **Caret:** the stamp turned on edge — a 2px Ink rule 16px tall with the magenta plate at its lower-right corner. Prose paragraphs, list items, table cells, quotes, and any text field.
+- **Artwork:** an SVG data URI, so the inks cannot be CSS variables — the two plates are written out twice, the night pair under `html[saved-theme="dark"]`. Each `url()` keeps its keyword fallback (`auto`, `pointer`, `text`), which is the path Safari takes: WebKit has never rendered SVG cursors, so it shows its own and the stamp simply does not exist there.
+- **Rule:** the cursor is chrome, not content. No third ink, no blur, no size animation on hover; the hover is a plate swap, and the hot spot stays at the middle of the mark so it never lies about where a click lands.
+
 ### Navigation
 - **Header:** a single row, 2px Ink underline, site title left in Bricolage 1.05rem/800 uppercase at `0.01em`, controls right in DM Mono. The title turns Magenta Ink on hover; the controls invert to magenta.
 - **Breadcrumbs:** DM Mono 0.68rem uppercase in Muted Ink, above the title, links turning Riso Blue on hover. Hidden on home and colophon.
