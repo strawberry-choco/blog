@@ -2,217 +2,79 @@
 
 Notes for AI agents (and future humans) working on this repository.
 
+Keep this file short: it is loaded into context on every task. It states the
+rules that are easy to get wrong, not the reasoning behind them. Reasoning
+belongs in the commit message, and anything about how the site looks belongs
+next to the code that does it — `quartz.config.yaml` and
+`quartz/styles/custom.scss` are commented for that reason. Product and brand
+truth lives in `PRODUCT.md`, the visual system in `DESIGN.md`; do not restate
+either here.
+
 ## What this repository is
 
-The source of a personal blog. Two tools read the same Markdown files:
+A personal blog. The repository root **is** an Obsidian vault, and Quartz 5
+publishes the same Markdown files. There is no code here beyond the config and
+one CI workflow.
 
-- **Obsidian** — the author's editor. The repository root *is* the vault.
-- **Quartz 5** — the static site generator that publishes those files.
+## Quartz runs in CI only — never install it here
 
-The Markdown files are the single source of truth for both. Apart from the
-Quartz config and one CI workflow, there is no code here: no templates, no
-theme, no build step.
+`.github/workflows/deploy.yml` calls `quartz-community/action@v1` with
+`directory: .`; that action brings its own Quartz 5. So:
 
-## Quartz 5 runs only in CI — do not install it locally
+- Do not run `npx quartz`, `npm install` or `npm create quartz`, and do not add
+  `package.json`, a lockfile, `node_modules/`, a vendored `quartz/` copy or a
+  committed `public/`. None of it is needed and all of it drifts.
+- There is no local render. Verify by parsing the Markdown/YAML and reading the
+  config; the real check is the Action run after pushing to `master`.
+- Only two paths under `quartz/` belong to this repository:
+  `styles/custom.scss` and, if ever needed, `static/`. The action copies those
+  over Quartz's own before building. Anything else placed there is ignored.
 
-Quartz is **not installed in this repository and must not be installed in it**.
-There is deliberately no `package.json`, no lockfile, no `node_modules/`, no
-vendored `quartz/` copy and no `public/` directory. The only files under
-`quartz/` are the sanctioned `styles/custom.scss` and, if ever needed,
-`static/` assets.
-
-The site is built by `.github/workflows/deploy.yml`, which checks out the repo
-and calls `quartz-community/action@v1` with `directory: .`. That action brings
-its own Quartz 5 installation.
-
-Consequences for agents:
-
-- Do not run `npx quartz`, `npm install`, `npm create quartz`, or add a
-  `package.json` / lockfile so that a local preview works.
-- Do not vendor Quartz, copy theme files in, or "fix" the missing install.
-- Do not commit `public/` or `.quartz-cache/`; both are gitignored on purpose.
-- There is no way to render the site locally. When a change has to be verified,
-  check that the Markdown/YAML parses and reason about the config; the real
-  verification is the Action run after pushing to `master`.
-
-### The two paths the action copies in
-
-"Don't vendor the theme" is not the same as "don't style the site". Before
-building, the action copies two paths from this repository over Quartz's own if
-they exist:
-
-- `quartz/styles/custom.scss` — custom styles. Quartz 5 has **no** `customCss`
-  config key, so this file is the only way to reach CSS the theme config cannot
-  express.
-- `quartz/static/` — the favicon (`icon.png`), the default social image
-  (`og-image.png`), and other files served from `/static/`.
-
-These are sanctioned extension points, not vendoring: they are your files, they
-are two known paths, and they need no install. Everything else under `quartz/`
-is still off-limits, because the action ignores it and it would drift from the
-Quartz release it was copied from.
-
-Reach for `quartz.config.yaml` first — `theme.colors`, `theme.typography`,
-`theme.fontOrigin`, plugin options and `layout` cover most of what you want.
-Use `custom.scss` when the config genuinely cannot express the change, and keep
-it small enough to re-verify by reading it.
-
-### The visual world: Two-Ink Press
-
-The site is set as a risograph zine. The tokens live in `quartz.config.yaml`;
-`quartz/styles/custom.scss` turns them into the page.
-
-- **Palette.** Paper `#f7f2e6`, riso blue `#0057b8`, riso magenta `#ef2e8b`;
-  dark mode is night paper `#131416` with the same two inks. No third hue.
-- **Type.** Bricolage Grotesque for titles and headings, Source Serif 4 for the
-  reading column, DM Mono for meta, counters and code. Fonts are downloaded
-  once at build time (`configuration.fonts.fontOrigin: selfHosted`), so the
-  site makes no request to Google.
-- **Frame.** Home and article pages use Quartz's `full-width` frame: one
-  column, no sidebars. `page-title`, `search` and `darkmode` move into the
-  header row; the `/articles` folder page keeps the default frame and the
-  explorer. Do not delete those layout overrides: without them, the full-width
-  frame has no site title or theme control. `reader-mode` is **not** enabled:
-  its only effect in Quartz 5 is fading the sidebars, and this frame has none,
-  so the button changed nothing.
-- **Home.** `index.md`'s title is the masthead. The line `Contents` is styled
-  into the contents heading; the list below becomes a two-column, numbered
-  sheet. The row numbers are CSS counters over the list itself (01 upward), so
-  adding or removing an essay needs no other edit.
-- **Article.** The title is set uppercase with a two-plate misregistration
-  (`text-shadow`), the first paragraph gets a magenta drop cap, and callouts
-  read as printed provenance notes. These are CSS-only; the Markdown stays
-  plain.
-- **Popovers need `.page`.** On hover, Quartz copies the target's
-  `.popover-hint` nodes into the *current* document, so the previewed article
-  still carries the slug of the page it was peeked from. Any rule keyed on
-  `body[data-slug]` must therefore be scoped with `.page` (the real page is
-  `body > .page`; the popover sits beside it), or the home page's contents-sheet
-  styling reappears inside the preview. Popover-specific sizing lives under
-  `.popover`.
-- **No local render.** The preview in `.impeccable/port-preview/` is a DOM
-  stand-in for reasoning, not a build. The Action is the verification.
-
-## Folder structure
+## Layout
 
 ```
-.
-├── index.md                 # home page   → /blog/
-├── about-me.md              #             → /blog/about-me
-├── articles/                # one file per post → /blog/articles/<filename>
-├── quartz.config.yaml       # Quartz 5 config, extends: default
-├── quartz/styles/custom.scss # the Two-Ink Press skin (copied by the action)
-├── PRODUCT.md               # product truth for the site, not published
-├── AGENTS.md                # this file, not published
-├── .github/workflows/deploy.yml
-├── .obsidian/               # vault settings, partly gitignored
-└── .gitignore
+index.md                    home page            → /blog/
+about-me.md                                      → /blog/about-me
+articles/                   one file per post    → /blog/articles/<file>
+quartz.config.yaml          Quartz 5 config, extends: default
+quartz/styles/custom.scss   the Two-Ink Press skin
+PRODUCT.md                  product truth, not published
+DESIGN.md                   visual system, not published
+.github/workflows/deploy.yml
+.obsidian/                  vault settings, partly gitignored
 ```
 
-## What gets published
+## Publishing
 
-The repository root is passed to Quartz as the content directory, so **every
-`.md` file outside `ignorePatterns` becomes a page**. `index.md` is the home
-page; adding another root-level file adds another root-level page.
+Every `.md` outside `ignorePatterns` becomes a page. A new non-content file at
+the root must be added to that list in `quartz.config.yaml`, and the list
+**replaces** Quartz's defaults rather than merging, so keep the defaults in it.
 
-`ignorePatterns` in `quartz.config.yaml` currently excludes `private`,
-`templates`, `.obsidian`, `.impeccable`, `README.md`, `AGENTS.md`, `PRODUCT.md`.
-A new non-content Markdown file at the root must be added to that list,
-otherwise it ships as a public page.
+## Adding an article
 
-Note that `ignorePatterns` **replaces** Quartz's default value instead of
-merging with it, which is why the three defaults are repeated in the file. Keep
-all entries together when editing.
+1. `articles/<slug>.md`. The filename is the URL, so renaming one breaks
+   inbound links — add `aliases` or keep the name.
+2. Frontmatter `title` and `date` (`YYYY-MM-DD`). Both are load-bearing: without
+   them Quartz falls back to the filename and to the git commit date.
+3. No `# H1` in the body. The `title` is already the page heading; a second one
+   duplicates it and pollutes the table of contents.
+4. Add its line to `index.md`, newest first. The row numbers are a CSS counter
+   over that list and `/articles` regenerates itself, so nothing else to touch.
+5. A cross-post opens with a `> [!info]` callout naming the original.
 
-## The home page article list is written by hand
+## Links
 
-`index.md` lists every article newest first as plain Markdown links, because
-Quartz has no way to render a *filtered* page list inside a Markdown body:
+`baseUrl` is a GitHub project page, so every URL lives under `/blog` and Quartz
+prefixes it. Never write `/blog` by hand. Internal links are Markdown, no
+wikilinks, and extension-less: `./defining-boundaries`, `/articles`.
 
-- `PageList` only exists on generated pages — `@quartz-community/folder-page`
-  (that is what `/articles` is) and `@quartz-community/tag-page`.
-- `@quartz-community/recent-notes` is a layout component, not body content. Its
-  default filter is `() => true`, so on a vault like this one it would also list
-  `about-me.md` and the home page, and narrowing it to `articles/` needs a
-  `filter` function in `quartz.ts` — a file this repo deliberately does not have.
+## Style
 
-So when an article is added, insert its line into `index.md` in date order and
-stop there: the numbering comes from the list, and `/articles` regenerates
-itself. Nothing on the home page states a total, deliberately — the archive is
-expected to keep growing.
-
-Sorting by date depends on `defaultDateType`, which the config sets to
-`created` (see the comment there). Keep it: the `modified` date comes from git,
-and one commit touched every article, so `modified` ordering collapses.
-
-## Frontmatter rules
-
-`title` and `date` are load-bearing; everything else is optional.
-
-- **`title`** — required for every page. Filenames are URL slugs
-  (`why-is-rxjs-unreadable.md`), and Quartz falls back to the *filename* when
-  `title` is missing, which would publish "why-is-rxjs-unreadable" as a heading.
-- **`date`** — required for articles, `YYYY-MM-DD`. Quartz falls back to the
-  Git commit date when it is absent, and the `migrate to use quartz` commit
-  touched every article, so all posts would collapse to that one date.
-- **`description`** — optional, used only for `<meta name="description">` and
-  link previews. Currently set on `index.md` only.
-
-Do not add an `# H1` to the body of a page. Quartz already renders the
-frontmatter `title` as the page heading; a second one duplicates the title and
-pollutes the table of contents.
-
-### The Properties block is not a frontmatter problem
-
-Obsidian draws the YAML frontmatter as a "Properties" table at the top of a
-note. That is a *view* setting, not content: `.obsidian/app.json` sets
-`"propertiesInDocument": "hidden"` so notes open as plain text.
-
-Quartz never renders frontmatter as a block — it only reads the fields. So when
-someone asks to get rid of "that properties section", change the Obsidian
-setting; **do not delete the frontmatter**, which would break titles and dates
-on the published site.
-
-## URLs and links
-
-- `baseUrl` is `strawberry-choco.github.io/blog`: this is a GitHub *project*
-  page, so every URL lives under `/blog`. Quartz prepends that prefix itself.
-  Never hardcode `/blog` in a link or in `baseUrl` itself.
-- Internal links are plain Markdown links, no wikilinks. Sibling files use a
-  relative, extension-less path (`./defining-boundaries`); top-level pages use a
-  root-absolute path (`/articles`, `/about-me`).
-- Filenames are the URL, so renaming an article breaks inbound links. If a file
-  must be renamed, add `aliases` (redirects) or keep the old name.
-
-## Obsidian settings in the repo
-
-`.obsidian/` is committed selectively, because these files decide how notes,
-links and attachments are written:
-
-- **Tracked:** `app.json`, `appearance.json`, `core-plugins.json`.
-- **Ignored:** `workspace.json` (pane layout, conflicts constantly),
-  `graph.json`, `plugins/`, caches, `.trash/`.
-
-Do not commit layout state, and do not flip `propertiesInDocument` back to
-`visible` or `source` "to make properties reachable" — the sidebar Properties
-view still works with them hidden.
-
-## Quartz config touchpoints
-
-`quartz.config.yaml` is intentionally small and inherits everything else from
-`default`. Things that are deliberate, not oversights:
-
-- `analytics: null` — no third-party scripts on the site.
-- `pageTitleSuffix: ""` — no "| Strawberry Choco's blog" appended to titles.
-- The graph plugin is disabled (`@quartz-community/graph`), because a blog is
-  read top to bottom rather than browsed as a digital garden. Explorer, search,
-  backlinks and the table of contents come from the defaults.
-
-## Editing style
-
-- Articles live in `articles/`, are written in English, and open with a
-  `> [!info]` callout noting the original publication when they are cross-posts.
-- Code fences are annotated with a language (`typescript`, `bash`, ...).
-- External links are absolute URLs; internal links follow the rules above.
-- Keep commit-sized changes focused; the site rebuilds on every push to
-  `master`.
+- Reach for `quartz.config.yaml` first; `custom.scss` only for what the config
+  cannot express.
+- Articles are English, first person. Code fences are annotated with a
+  language; external links are absolute URLs.
+- Do not commit Obsidian layout state: `workspace.json`, `graph.json`,
+  `plugins/`, caches.
+- Obsidian's Properties table is a view setting in `.obsidian/app.json`, not
+  content. Never delete frontmatter to hide it.
