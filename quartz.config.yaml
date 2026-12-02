@@ -116,7 +116,9 @@ plugins:
     enabled: false
 
   # The default footer points at Quartz's own GitHub and Discord. Keep the
-  # colophon, but send the links to the author instead.
+  # colophon, but send the links to the author instead. The plugin also prints
+  # "Created with Quartz" above those links and has no option to turn it off
+  # (it only reads `links` and `message`), so custom.scss hides that one line.
   - source: "@quartz-community/footer"
     options:
       links:

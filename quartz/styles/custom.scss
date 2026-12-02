@@ -602,11 +602,21 @@ body[data-slug="index"] .markdown-preview-view > .el-p:last-of-type {
   text-decoration: underline;
 }
 
+/* The footer plugin hard-codes "Created with Quartz vX © year" above the link
+   list and offers no option to drop it: `links` and `message` are the only keys
+   it reads, and `message` renders *below* the credit as a separate paragraph,
+   so it cannot replace it. The credit paragraph is the only one without
+   `.footer-message`, which is what makes this selector safe. */
+#quartz-body > footer > p:not(.footer-message) {
+  display: none;
+}
+
 #quartz-body > footer ul {
   display: flex;
   flex-wrap: wrap;
   gap: 1rem;
-  margin: 0.4rem 0 0;
+  /* the credit line above is hidden, so the links are the whole footer */
+  margin: 0;
   padding: 0;
   list-style: none;
 }
