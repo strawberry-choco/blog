@@ -173,9 +173,12 @@ body[data-slug="index"] .page-header > .popover-hint {
   max-width: none;
 }
 
-body[data-slug="index"] .content-meta,
-body[data-slug="about-me"] .content-meta,
-body[data-slug="articles"] .content-meta {
+/* The home page and the colophon page print no date line. /articles is a
+   folder page and renders no `.content-meta` at all, so it needs no entry
+   here: its slug is `articles/index`, which the selector this replaced
+   (`body[data-slug="articles"]`) never matched. */
+body[data-slug="index"] .page .content-meta,
+body[data-slug="about-me"] .page .content-meta {
   display: none;
 }
 
@@ -226,7 +229,7 @@ body[data-slug="articles"] .content-meta {
     -2px -2px 0 var(--secondary);
 }
 
-body[data-slug="index"] .article-title {
+body[data-slug="index"] .page .article-title {
   position: relative;
   max-width: 760px;
   font-size: clamp(2.9rem, 8.6vw, 7rem);
@@ -238,7 +241,7 @@ body[data-slug="index"] .article-title {
 }
 
 /* the riso screen printed beside the masthead */
-body[data-slug="index"] .article-title::after {
+body[data-slug="index"] .page .article-title::after {
   content: "";
   position: absolute;
   right: -8rem;
@@ -249,6 +252,32 @@ body[data-slug="index"] .article-title::after {
   background-size: 9px 9px;
   opacity: 0.72;
   pointer-events: none;
+}
+
+/* ---------- hover previews ----------
+   Quartz's popover does not open a page of its own: it copies the hovered
+   page's `.popover-hint` nodes into the *current* document, next to `.page`
+   on <body>. The previewed article therefore keeps the slug of the page it
+   is peeked from, and every rule keyed on `body[data-slug]` above would also
+   land on it — a preview opened from home was dressed as the home page:
+   masthead title, the third block set as the 2.5rem `Contents` heading, the
+   last paragraph shrunk to the colophon line.
+   That is why those rules are scoped with `.page`. The preview is still an
+   essay, though, so it keeps the two-plate title at preview scale. */
+
+.popover .article-title {
+  max-width: none;
+  margin: 0 0 0.5rem;
+  font-size: 1.55rem;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-shadow:
+    2px 1.5px 0 var(--tertiary),
+    -1.5px -1.5px 0 var(--secondary);
+}
+
+.popover .article-title::after {
+  display: none;
 }
 
 /* ---------- meta line ---------- */
@@ -305,7 +334,7 @@ body[data-slug="index"] .page[data-frame="full-width"] .center.full-width > arti
   margin: 0 0 1.05em;
 }
 
-body[data-slug="index"] .markdown-preview-view p {
+body[data-slug="index"] .page .markdown-preview-view p {
   max-width: 65ch;
 }
 
@@ -354,9 +383,14 @@ body[data-slug="index"] .markdown-preview-view p {
   color: var(--dark);
 }
 
-/* first paragraph carries the zine drop cap */
+/* the first paragraph carries the zine drop cap. The sole job of the
+   `body:not([data-slug="index"])` guard is to keep it off the home page's own
+   intro; a preview is an essay, so the popover is named explicitly, otherwise
+   a peek from home lost the cap while a peek from /articles kept it. */
 body:not([data-slug="index"]) .markdown-preview-view > .el-p:first-child > p::first-letter,
-body:not([data-slug="index"]) .markdown-preview-view > .callout + .el-p > p::first-letter {
+body:not([data-slug="index"]) .markdown-preview-view > .callout + .el-p > p::first-letter,
+.popover .markdown-preview-view > .el-p:first-child > p::first-letter,
+.popover .markdown-preview-view > .callout + .el-p > p::first-letter {
   float: left;
   margin: 0.05em 0.09em 0 0;
   font-family: var(--headerFont);
@@ -364,6 +398,13 @@ body:not([data-slug="index"]) .markdown-preview-view > .callout + .el-p > p::fir
   font-weight: 800;
   line-height: 0.76;
   color: var(--tertiary);
+}
+
+/* 3.6em is sized for the 680px reading column; in a 30rem preview the same
+   cap would eat half the card, so it steps down with the title */
+.popover .markdown-preview-view > .el-p:first-child > p::first-letter,
+.popover .markdown-preview-view > .callout + .el-p > p::first-letter {
+  font-size: 2.6em;
 }
 
 /* ---------- quotes, callouts, code, tables ---------- */
@@ -471,14 +512,14 @@ body:not([data-slug="index"]) .markdown-preview-view > .callout + .el-p > p::fir
 
 /* ---------- the home page is a contents sheet ---------- */
 
-body[data-slug="index"] .markdown-preview-view > .el-p:first-of-type {
+body[data-slug="index"] .page .markdown-preview-view > .el-p:first-of-type {
   max-width: 52ch;
   font-size: 1.35rem;
   font-weight: 600;
   line-height: 1.5;
 }
 
-body[data-slug="index"] .markdown-preview-view > .el-p:nth-of-type(3) {
+body[data-slug="index"] .page .markdown-preview-view > .el-p:nth-of-type(3) {
   margin: 2.4rem 0 0;
   padding-bottom: 0.3rem;
   border-bottom: 4px solid var(--dark);
@@ -490,7 +531,7 @@ body[data-slug="index"] .markdown-preview-view > .el-p:nth-of-type(3) {
   text-transform: uppercase;
 }
 
-body[data-slug="index"] .markdown-preview-view ul {
+body[data-slug="index"] .page .markdown-preview-view ul {
   margin: 0 0 2rem;
   padding: 0;
   columns: 2;
@@ -499,7 +540,7 @@ body[data-slug="index"] .markdown-preview-view ul {
   counter-reset: ink 0;
 }
 
-body[data-slug="index"] .markdown-preview-view ul li {
+body[data-slug="index"] .page .markdown-preview-view ul li {
   position: relative;
   break-inside: avoid;
   padding: 0.6rem 0 0.55rem 2.6rem;
@@ -511,7 +552,7 @@ body[data-slug="index"] .markdown-preview-view ul li {
   color: var(--ink-muted);
 }
 
-body[data-slug="index"] .markdown-preview-view ul li::before {
+body[data-slug="index"] .page .markdown-preview-view ul li::before {
   content: counter(ink, decimal-leading-zero);
   position: absolute;
   left: 0;
@@ -521,7 +562,7 @@ body[data-slug="index"] .markdown-preview-view ul li::before {
   color: var(--ink-magenta-ink);
 }
 
-body[data-slug="index"] .markdown-preview-view ul li > strong {
+body[data-slug="index"] .page .markdown-preview-view ul li > strong {
   display: block;
   margin-bottom: 0.1rem;
   font-family: var(--headerFont);
@@ -531,19 +572,19 @@ body[data-slug="index"] .markdown-preview-view ul li > strong {
   letter-spacing: -0.01em;
 }
 
-body[data-slug="index"] .markdown-preview-view ul li > strong a {
+body[data-slug="index"] .page .markdown-preview-view ul li > strong a {
   color: var(--dark);
   text-decoration: none;
 }
 
-body[data-slug="index"] .markdown-preview-view ul li > strong a:hover {
+body[data-slug="index"] .page .markdown-preview-view ul li > strong a:hover {
   color: var(--ink-magenta-ink);
   text-decoration: underline;
   text-decoration-thickness: 2px;
   text-underline-offset: 3px;
 }
 
-body[data-slug="index"] .markdown-preview-view > .el-p:last-of-type {
+body[data-slug="index"] .page .markdown-preview-view > .el-p:last-of-type {
   margin-top: 1.4rem;
   padding-top: 0.8rem;
   border-top: 1px solid var(--lightgray);
@@ -633,7 +674,7 @@ body[data-slug="index"] .markdown-preview-view > .el-p:last-of-type {
 /* ---------- responsive ---------- */
 
 @media (max-width: 1100px) {
-  body[data-slug="index"] .article-title::after {
+  body[data-slug="index"] .page .article-title::after {
     display: none;
   }
 }
@@ -675,14 +716,14 @@ body[data-slug="index"] .markdown-preview-view > .el-p:last-of-type {
       -1.5px -1.5px 0 var(--secondary);
   }
 
-  body[data-slug="index"] .article-title {
+  body[data-slug="index"] .page .article-title {
     font-size: clamp(2.5rem, 11vw, 4rem);
     text-shadow:
       3px 2px 0 var(--tertiary),
       -2px -2px 0 var(--secondary);
   }
 
-  body[data-slug="index"] .article-title::after {
+  body[data-slug="index"] .page .article-title::after {
     display: none;
   }
 
@@ -690,11 +731,11 @@ body[data-slug="index"] .markdown-preview-view > .el-p:last-of-type {
     font-size: 1.02rem;
   }
 
-  body[data-slug="index"] .markdown-preview-view > .el-p:nth-of-type(3) {
+  body[data-slug="index"] .page .markdown-preview-view > .el-p:nth-of-type(3) {
     font-size: 1.8rem;
   }
 
-  body[data-slug="index"] .markdown-preview-view ul {
+  body[data-slug="index"] .page .markdown-preview-view ul {
     columns: 1;
   }
 

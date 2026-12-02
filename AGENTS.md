@@ -83,6 +83,13 @@ The site is set as a risograph zine. The tokens live in `quartz.config.yaml`;
   (`text-shadow`), the first paragraph gets a magenta drop cap, and callouts
   read as printed provenance notes. These are CSS-only; the Markdown stays
   plain.
+- **Popovers need `.page`.** On hover, Quartz copies the target's
+  `.popover-hint` nodes into the *current* document, so the previewed article
+  still carries the slug of the page it was peeked from. Any rule keyed on
+  `body[data-slug]` must therefore be scoped with `.page` (the real page is
+  `body > .page`; the popover sits beside it), or the home page's contents-sheet
+  styling reappears inside the preview. Popover-specific sizing lives under
+  `.popover`.
 - **No local render.** The preview in `.impeccable/port-preview/` is a DOM
   stand-in for reasoning, not a build. The Action is the verification.
 
