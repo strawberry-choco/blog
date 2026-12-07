@@ -4,25 +4,23 @@ date: 2022-12-29
 ---
 
 > [!info]
-> Cross posted from the [Cloudflight engineering blog](https://engineering.cloudflight.io/cutting-the-folder-structure).
+> An earlier version of this essay was cross posted from the [Cloudflight engineering blog](https://engineering.cloudflight.io/cutting-the-folder-structure).
 
-How to organize the files can be quite confusing when starting in programming, especially when the code base grows and the existing structure cannot manage that much content anymore.
+The folder structure I drew in 2022 answered where a file lives. It did not answer what the file is allowed to see.
 
-## Value of Having Structure
+Navigation was the visible benefit, and it is real. Editors search names, symbols, and paths faster than we can open folders. But search finds a file. It does not say who owns the file, which modules may import it, or whether the helper we are about to write exists under another name. Those questions decide whether a structure survives a growing code base, and a tree can answer them only when it is drawn as a boundary.
 
-Why does it matter to us? Modern editors have file search implemented, and we can simply use that to find our files, no?
+## What a folder is for
 
-Let's assume we do not need folder structures. In that case, multiple thousands of files are in the root folder. The scroll bar has become very tiny. You are tasked with adding a new feature to this software. How would you do this? You can create your files here, only having them placed somewhere in the whole list of files due to the sorting. Finding out which files belonged to your feature? That will be quite an undertaking. Oh, you have written a small utility that can be helpful for other places in the code base? Nice. Time to tell our colleagues about it and… where is that file again? Wait, are we sure a similar utility did not already exist somewhere?
+A folder hides information we do not need at the moment. That definition is correct, and it is incomplete. Hiding is what a folder does to a reader; a boundary is what it does to code. The two are easy to confuse because both look like a tidy tree.
 
-## Concept of a Folder
+Take a date formatter used by three features. In `platform/`, every feature may call it, and none of them owns it. In `text/`, only the text feature can use it without importing across the tree. The location is the policy; moving the file changes what the build should allow. A structure that is only a map can still look right in review, because nothing checks the map.
 
-A folder is nothing but an abstraction to hide information you might not be interested in right now. The convention to put files into folders is to group them by some properties of the content of the file. With a proper folder structure, we can navigate the code base according to some characteristics of the file we know about. The file name is not always known, and searching by file name is also not the only search we need.
+## Cut by kind or by feature
 
-## Horizontal and Vertical Cutting
+I used to call the two cuts horizontal and vertical. Both trees grow downward on screen, and “vertical” later had to mean nesting depth as well, so the names caused more confusion than they saved. Cutting by kind or by feature says what happens.
 
-For a software project specifically, cutting the folder structure can be done horizontally or vertically.
-
-Horizontal cutting is a flat structure, where each file is put into a folder according to the kind of file. This approach is straightforward but does not scale well. Why does it not scale? Because having files from multiple domains, which are not directly related, in the same folder leads to clutter.
+Cutting by kind puts every component in `component/`, every model in `model/`, and so on:
 
 ```
 src/
@@ -32,7 +30,11 @@ src/
 |- util/
 ```
 
-Vertical cutting is domain-based, meaning the files are grouped based on the feature/business need. The benefit here is clear separation of pieces of code, which do not have much to do with each other anyway. Imagine we are building our own mini photoshop clone, and we might get a folder structure like below:
+The tree is easy to explain, and it fails at the first feature. The categories come from a web application, so the names change from project to project; the failure does not. A crop tool needs a component for the toolbar, a model for the crop state, a page that mounts both, and a utility for the geometry, in four folders that know nothing about each other. The pull request touches four places and the reviewer has to rebuild the feature from the diff. That is the cost, not the scroll bar. A thousand files in one directory is a straw man; nobody works that way. The realistic failure is a tree that is perfectly navigable and still makes every change expensive.
+
+Why does it fail? The first feature exposes it.
+
+Cutting by feature puts those files together:
 
 ```
 src/
@@ -40,81 +42,46 @@ src/
 |- crop/
 |- image/
 |- text/
-|- ...
 ```
 
-These two techniques are not mutually exclusive. Since cutting horizontally can't scale by itself, we can cut the code base vertically first and then horizontally for the files inside to get the best out of both worlds. For commonly used code, creating a folder called `common` should suffice.
+The crop change is now one folder, and a colleague looking for crop code has one place to start. The original essay stopped here and claimed the domains do not have much to do with each other. That is false, and the next example in the same essay contradicted it: `image/editor` and `image/filter` sat under one domain, and `crop` operates on images. Features share models and utilities. The question is not whether they relate. It is which direction the relation may run.
 
-```
-src/
-|- color/
-  |- component/
-  |- model/
-  |- page/
-  |- util/
-|- common/
-  |- component/
-  |- model/
-  |- page/
-  |- util/
-|- crop/
-  |- component/
-  |- model/
-  |- page/
-  |- util/
-|- image/
-  |- component/
-  |- model/
-  |- page/
-  |- util/
-|- text/
-  |- component/
-  |- model/
-  |- page/
-  |- util/
-```
+## Where shared code goes
 
-## Scaling Up
+When two features need the same thing, the first instinct is `common/`. It starts with a date formatter. It ends with a payment client and three copies of the same validation. Nobody can say what belongs there, because the only rule is “used in more than one place”.
 
-For even bigger projects, one vertical layer might not be good enough. To address that, adding more vertical layers will simply solve the problem. There is, however, one potential caveat. Let's take a look at the following structure:
+Split it in two. `shared/` holds domain concepts that several features use, such as the image model that `crop` and `filter` both need. `platform/` holds code with no domain knowledge: date formatting, HTTP, logging. A thing moves into `shared/` when three features use it and it knows nothing about any one of them, and it moves out when it learns about a feature. `platform/` may not import a feature at all.
+
+The threshold is a rule of thumb, not a law. Moving a thing too early creates a boundary that forces every feature through it. Moving it too late leaves the duplicate helper nobody found. I would rather pay the second cost for a while, because the first one is harder to undo.
+
+## When a folder earns a level
+
+The original essay's last rule was “too much nesting, use a prefix”. It did not say when. Three of the folders in its example were two levels deep and all three were flattened; the one branch that was three levels deep stayed nested after losing a level. The reader cannot apply that rule to a different tree.
+
+What I should have written: a folder earns its level when it holds files of its own or marks a boundary that can be enforced. A folder with one child and no files is a prefix with extra steps. `color/rgb` and `color/hsl` hold one file each, so make them files. `image/` holds the public surface and keeps `editor` and `filter` from importing each other, so it stays. `image/filter/` owns the filter contract and every filter implements it, so the level buys something. `image/editor/` is a module with its own entry point, so it stays.
 
 ```
 src/
 |- color/
-  |- rgb/
-  |- hsl/
-|- common/
+|  |- rgb.ts
+|  |- hsl.ts
 |- crop/
 |- image/
-  |- editor/
-  |- filter/
-    |- blackwhite/
-    |- sepia/
-    |- contrast/
+|  |- index.ts
+|  |- editor/
+|  |- filter/
+|     |- contract.ts
+|     |- blackwhite/
+|     |- sepia/
 |- text/
-  |- bitmap/
-  |- parser/
-  |- renderer/
-  |- svg/
+|- shared/
+|- platform/
 ```
 
-What problem do you see here?
+Prefixes still have a use: a leaf module with no children and no contract of its own. If the editor were a standalone module with no `image/` domain around it, `image-editor` would be honest. The cost is that fuzzy search returns every `image-*` match for the query `image`, and the modules scatter alphabetically instead of collapsing under one folder. That cost is small at two modules and large at twenty.
 
-There is too much nesting. Too much information has been hidden from us. Every folder only has a few folders, and those only have a few too. The investment of return for opening them is quite small. To combat that, we can reduce the nesting of some of them and use a prefix instead.
+## The tree has to fail the build
 
-```
-src/
-|- color-rgb/
-|- color-hsl/
-|- common/
-|- crop/
-|- image-editor/
-|- image-filter/
-  |- blackwhite/
-  |- sepia/
-  |- contrast/
-|- text-bitmap/
-|- text-parser/
-|- text-renderer/
-|- text-svg/
-```
+None of this survives by convention. The moment somebody imports `crop` from `text`, the tree is a drawing again. The rule has to live in a linter or a package boundary. A feature may import `shared` and `platform`. `shared` may import `platform`. Neither may import a feature. In a monorepo, make the boundary a package and let the build reject the import. The folder makes the rule visible; the build makes it true.
+
+If I were starting a code base today, I would cut by feature at the top, put type folders inside a feature only after it has more than a handful of files, flatten the pure namespaces, and write the dependency rule before the first feature lands. The tree will still be wrong in two years. At least the wrong import will fail the build.
