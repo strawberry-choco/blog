@@ -24,10 +24,21 @@ jobs:
         with:
           fetch-depth: 0
       - uses: quartz-community/action@v1
+        id: build
         with:
           # The vault is the repository root, so point Quartz at it instead of
           # the default content/ folder.
           directory: .
+          # The action copies quartz/static/ but cannot add a script tag to
+          # the generated pages. Build without uploading, inject the trail,
+          # then upload the artifact ourselves.
+          upload-pages-artifact: false
+      - name: Add the cursor trail
+        shell: bash
+        run: node .github/scripts/inject-cursor-trail.mjs "${{ steps.build.outputs.output }}"
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: ${{ steps.build.outputs.output }}
 
   deploy:
     needs: build

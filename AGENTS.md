@@ -13,8 +13,8 @@ either here.
 ## What this repository is
 
 A personal blog. The repository root **is** an Obsidian vault, and Quartz 5
-publishes the same Markdown files. There is no code here beyond the config and
-one CI workflow.
+publishes the same Markdown files. There is no build here beyond the config
+and CI. The one runtime asset is the cursor trail, injected after the build.
 
 ## Quartz runs in CI only — never install it here
 
@@ -25,10 +25,17 @@ one CI workflow.
   `package.json`, a lockfile, `node_modules/`, a vendored `quartz/` copy or a
   committed `public/`. None of it is needed and all of it drifts.
 - There is no local render. Verify by parsing the Markdown/YAML and reading the
-  config; the real check is the Action run after pushing to `master`.
+  config; the trail script and injector can be checked with `node --check` and
+  a temporary output folder. The real check is the Action run after pushing to
+  `master`.
 - Only two paths under `quartz/` belong to this repository:
-  `styles/custom.scss` and, if ever needed, `static/`. The action copies those
-  over Quartz's own before building. Anything else placed there is ignored.
+  `styles/custom.scss` and `static/`. The action copies those over Quartz's own
+  before building. Anything else placed there is ignored. `static/` holds
+  `cursor-trail.js`.
+- The action copies `static/` but cannot add a script tag to the generated
+  pages. `deploy.yml` builds with `upload-pages-artifact: false`, runs
+  `.github/scripts/inject-cursor-trail.mjs` over the output, then uploads the
+  artifact. Do not add script tags to Markdown to work around this.
 
 ## Layout
 
@@ -38,8 +45,10 @@ about-me.md                                      → /blog/about-me
 articles/                   one file per post    → /blog/articles/<file>
 quartz.config.yaml          Quartz 5 config, extends: default
 quartz/styles/custom.scss   the Two-Ink Press skin
+quartz/static/cursor-trail.js  the Offset pointer trail
 PRODUCT.md                  product truth, not published
 DESIGN.md                   visual system, not published
+.github/scripts/inject-cursor-trail.mjs
 .github/workflows/deploy.yml
 .obsidian/                  vault settings, partly gitignored
 ```

@@ -230,7 +230,7 @@ The only floating surface is the hover preview, and the skin adds nothing to it:
 ### Named Rules
 **The Flat Ink Rule.** `box-shadow` is banned. If a surface must float, it gets a border and a Paper Shade, or it does not float. Hover states never lift, scale or glow; they change color.
 
-**The Misregistration Rule.** A text-shadow offset on this site means "second plate", never "drop shadow". It is hard-edged, in Riso Magenta and Riso Blue, and only on Bricolage titles. Never blur it.
+**The Misregistration Rule.** A text-shadow offset on this site means "second plate", never "drop shadow". It is hard-edged, in Riso Magenta and Riso Blue, and only on Bricolage titles. Never blur it. The cursor trail is the same misregistration in time: the plate lags, then registers.
 
 ## Shapes
 
@@ -266,6 +266,7 @@ The pointer is a stamp, not an arrow, and it carries the same misregistration as
 - **Idle:** a 12px square of Ink with the Riso Magenta plate 3px low and right, its hot spot at the stamp's centre. Body, headings, code, everything the page does not name otherwise.
 - **Link:** the stamp grows to 16px and the plates swap — Riso Magenta in front, Riso Blue behind. Anchors, buttons, the header controls, folder rows.
 - **Caret:** the stamp turned on edge — a 2px Ink rule 16px tall with the magenta plate at its lower-right corner. Prose paragraphs, list items, table cells, quotes, and any text field.
+- **Trail:** the second plate is not welded to the stamp. A 55%-ink copy of the current plate follows the pointer with a 38ms lag and settles under the real plate; the native cursor stays at full ink. It is a single screen of the existing ink, not a third colour or a fade ramp. Off on coarse pointers and under `prefers-reduced-motion`.
 - **Artwork:** an SVG data URI, so the inks cannot be CSS variables — the two plates are written out twice, the night pair under `html[saved-theme="dark"]`. Each `url()` keeps its keyword fallback (`auto`, `pointer`, `text`), which is the path Safari takes: WebKit has never rendered SVG cursors, so it shows its own and the stamp simply does not exist there.
 - **Rule:** the cursor is chrome, not content. No third ink, no blur, no size animation on hover; the hover is a plate swap, and the hot spot stays at the middle of the mark so it never lies about where a click lands.
 
