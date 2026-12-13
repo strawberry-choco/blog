@@ -102,10 +102,11 @@ Hard limits, from `AGENTS.md` and reconfirmed here:
 - Language is English, throughout, including new content.
 - Visual world: **Two-Ink Press**, chosen 2026-12. Paper `#f7f2e6`, riso blue
   `#0057b8`, riso magenta `#ef2e8b`; dark mode is night paper `#131416` with the same two
-  inks. Bricolage Grotesque for titles, Source Serif 4 for the reading column, DM Mono for
+  inks. Bricolage Grotesque for titles, Literata for the reading column, DM Mono for
   meta. Fonts are self-hosted at build time. The frame may be playful; the reading column
   stays quiet. `quartz/styles/custom.scss` carries the skin.
-- No logo or favicon has been chosen. `quartz/static/` does not exist.
+- No logo or favicon has been chosen. `quartz/static/` holds the pointer trail and the
+  OFL notices for Bricolage Grotesque, Literata, and DM Mono.
 
 ## Evidence on Hand
 

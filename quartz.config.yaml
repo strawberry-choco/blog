@@ -46,7 +46,7 @@ configuration:
         name: Bricolage Grotesque
         weights: [600, 700, 800]
       body:
-        name: Source Serif 4
+        name: Literata
         weights: [400, 600]
         includeItalic: true
       code:

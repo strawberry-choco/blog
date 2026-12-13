@@ -55,10 +55,10 @@ typography:
     fontWeight: 700
     lineHeight: 1.28
   body:
-    fontFamily: "Source Serif 4, Georgia, serif"
-    fontSize: "1.1rem"
+    fontFamily: "Literata, Georgia, serif"
+    fontSize: "1.2rem"
     fontWeight: 400
-    lineHeight: 1.72
+    lineHeight: 1.70
   label:
     fontFamily: "DM Mono, ui-monospace, monospace"
     fontSize: "0.68rem"
@@ -151,7 +151,7 @@ The palette is exactly two printing inks plus the paper they sit on. There is no
 - Misregistration, not gradient: offset `text-shadow` on every title, blue up-left and magenta down-right.
 - Everything is square. Radius is zero on buttons, callouts, inputs, code and images.
 - Flat by default. No shadow exists anywhere in the system; depth comes from rules, paper tone and type weight.
-- Frames may shout, columns must whisper: 1160px frame, 680px reading column.
+- Frames may shout, columns must whisper: 1160px frame, 620px reading column.
 - Night mode is the same two plates on night paper, not a desaturated copy.
 
 ## Colors
@@ -183,30 +183,30 @@ Two printing inks on warm paper, inverted at night into the same two inks on a c
 ## Typography
 
 **Display Font:** Bricolage Grotesque (with ui-sans-serif, sans-serif)
-**Body Font:** Source Serif 4 (with Georgia, serif)
+**Body Font:** Literata (with Georgia, serif)
 **Label/Mono Font:** DM Mono (with ui-monospace, monospace)
 
-**Character:** A variable grotesque with visible joints against a warm text serif — the headline face looks machined and slightly awkward, the reading face looks like a book. The mono is the press's own voice: labels, dates, counters, footers, all uppercase and small. Three faces, three jobs, no overlap.
+**Character:** A variable grotesque with visible joints against a sturdy screen serif — the headline face looks machined and slightly awkward, the reading face looks like a book. The mono is the press's own voice: labels, dates, counters, footers, all uppercase and small. Three faces, three jobs, no overlap.
 
 ### Hierarchy
 - **Display** (800, `clamp(2.9rem, 8.6vw, 7rem)`, 0.86): the home masthead only. Uppercase, tracked tight (`-0.045em`), balanced, capped at 760px, with the 5px/4px and -4px/-3px two-plate shadow. At 800px it drops to `clamp(2.5rem, 11vw, 4rem)` with a 3px/2px shadow.
 - **Headline** (800, `clamp(2.1rem, 4.6vw, 3.4rem)`, 0.95): the article title. Same misregistration at 3px/2px and -2px/-2px. Popover previews reuse it at 1.55rem with a 2px/1.5px shadow.
 - **Title** (700, 1.6rem, 1.15): `h2` in prose. Uppercase is not used here; instead it opens with a 2px ink rule above it, which is what separates sections.
 - **Subtitle** (700, 0.95rem, 1.15, `0.07em`, uppercase): `h3`. The same size as `h4` but set in caps and tracked out, so hierarchy is carried by case rather than by size.
-- **Body** (400, 1.1rem, 1.72): Source Serif 4 in a 680px column, roughly 65–70 characters. Mobile drops to 1.02rem. The home intro is the exception: 1.35rem at weight 600 and a 52ch measure.
+- **Body** (400, 1.2rem, 1.70): Literata in a 620px column, roughly 65–70 characters. Mobile stays at 1.02rem. The home intro is the exception: 1.35rem at weight 600 and a 52ch measure.
 - **Label** (400/500, 0.68rem, `0.06em`–`0.08em`, uppercase): DM Mono. Breadcrumbs, dates, the meta line, the contents-sheet numbers, table headers, footer links, header controls.
 - **Quote** (700, 1.4rem, 1.28): Bricolage Grotesque in Magenta Ink, held to 32ch, behind a 6px magenta rule.
 
 ### Named Rules
-**The Three Voices Rule.** Bricolage Grotesque never sets a paragraph. Source Serif 4 never sets a label. DM Mono never sets anything a reader reads for more than one line. Any new surface that breaks this has broken the press.
+**The Three Voices Rule.** Bricolage Grotesque never sets a paragraph. Literata never sets a label. DM Mono never sets anything a reader reads for more than one line. Any new surface that breaks this has broken the press.
 
 **The Uppercase Is Structural Rule.** Caps belong to titles, `h3`, labels and meta. Never in body copy, never for emphasis inside a sentence — that is what `strong` set in Ink is for.
 
-**The Measure Rule.** Prose is 680px or narrower; pull-quotes are 32ch; the home intro is 52ch; home paragraphs are 65ch. Long lines are the one failure this system cannot style its way out of.
+**The Measure Rule.** Prose is 620px or narrower; pull-quotes are 32ch; the home intro is 52ch; home paragraphs are 65ch. Long lines are the one failure this system cannot style its way out of.
 
 ## Layout
 
-A 1160px frame with 2rem gutters holds everything, centred, no sidebars on any content page (`full-width` template; `padding: 0` on the body, padding moved to `.center`). Inside that frame three widths nest: the frame itself, an 820px title block, and a 680px reading column. The home page is the one surface that uses the full 1160px for its contents sheet, because a two-column index is the point.
+A 1160px frame with 2rem gutters holds everything, centred, no sidebars on any content page (`full-width` template; `padding: 0` on the body, padding moved to `.center`). Inside that frame three widths nest: the frame itself, an 820px title block, and a 620px reading column. The home page is the one surface that uses the full 1160px for its contents sheet, because a two-column index is the point.
 
 The vertical model is rule-driven. The header closes with a 2px ink rule; the meta line closes with a 1px hairline; contents entries close with hairlines; the colophon opens with a hairline; the footer opens with a 1px ink rule. Nothing is separated by space alone, and nothing is separated by a container.
 
@@ -217,7 +217,7 @@ Breakpoints are coarse and few: 1100px drops the masthead dot screen; 800px tigh
 `/articles` is the one page that keeps Quartz's default frame and its explorer sidebar, because an archive is a place to browse rather than to read. Everything else is stripped.
 
 ### Named Rules
-**The Frame vs Column Rule.** Chrome lives at 1160px; prose lives at 680px. A paragraph that touches the frame edge is a bug, not a style choice.
+**The Frame vs Column Rule.** Chrome lives at 1160px; prose lives at 620px. A paragraph that touches the frame edge is a bug, not a style choice.
 
 **The Rule Before Box Rule.** When two things need to look separate, add a 1px Rule or a 2px Ink rule. Do not add a card, a background panel or a shadow.
 
@@ -289,7 +289,7 @@ Title in Bricolage 800 uppercase with the two-plate shadow, a breadcrumb above, 
 - **Do** build separation from 1px Rule hairlines, 2px Ink section rules, and Paper Shade — in that order of preference.
 - **Do** set titles in Bricolage Grotesque 800, uppercase, tracked tight, with the hard two-plate `text-shadow` (magenta down-right, blue up-left, no blur).
 - **Do** use Riso Magenta only as an interaction or press mark: hover fills, drop caps, quote rules, counters, selection.
-- **Do** keep prose inside 680px and at 1.72 line-height; keep labels at 0.68rem DM Mono uppercase.
+- **Do** keep prose inside 620px and at 1.70 line-height; keep labels at 0.68rem DM Mono uppercase.
 - **Do** define both light and dark values for every new color, and check AA on Night Paper as well as Paper.
 - **Do** respect `prefers-reduced-motion` — the skin already collapses all transitions and animations to 0.001ms.
 
