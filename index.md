@@ -9,6 +9,7 @@ Most of what I write is about the parts of software that no tutorial covers: whe
 
 Contents
 
+- **[Thoughts on the Near Future Changes Caused by AI](/articles/thoughts-on-the-near-future-changes-caused-by-ai)** — 2026-12-13
 - **[Feedback Cycle – Proactive Cross Functional Code Quality Improvement](/articles/feedback-cycle-proactive-cross-functional-code-quality-improvement)** — 2024-07-14
 - **[On Mocks for Automated Tests](/articles/on-mocks-for-automated-tests)** — 2024-06-09
 - **[T-Shaped Skills Model is Oversimplification](/articles/t-shaped-skills-model-is-oversimplification)** — 2024-05-10
