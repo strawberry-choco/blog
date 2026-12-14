@@ -32,6 +32,8 @@
   let canvas = null;
   let ctx = null;
   let dpr = 1;
+  let viewW = 0;
+  let viewH = 0;
   let colors = { magenta: '#ef2e8b', blue: '#0057b8' };
   let target = { x: 0, y: 0, w: 12, h: 12, color: colors.magenta };
   let plate = { x: 0, y: 0, w: 12, h: 12, visible: false };
@@ -46,7 +48,7 @@
   }
 
   function ensure() {
-    if (canvas) return;
+    if (canvas && document.body.contains(canvas)) return;
     canvas = document.createElement('canvas');
     canvas.className = 'ink-trail';
     canvas.setAttribute('aria-hidden', 'true');
@@ -54,15 +56,28 @@
       'position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2147483646';
     document.body.appendChild(canvas);
     ctx = canvas.getContext('2d');
+    dirty = { x: 0, y: 0, w: 0, h: 0 };
+    viewW = 0;
+    viewH = 0;
     readColors();
     resize();
   }
 
   function resize() {
     if (!canvas) return;
-    dpr = Math.max(1, Math.min(devicePixelRatio || 1, 2));
-    canvas.width = Math.round(innerWidth * dpr);
-    canvas.height = Math.round(innerHeight * dpr);
+    const nextDpr = Math.max(1, Math.min(devicePixelRatio || 1, 2));
+    /* Size the backing store from the canvas's own CSS box. innerWidth
+     * includes the scrollbar, while the canvas's 100% width does not, so
+     * using it here scales every point toward the left edge. */
+    const rect = canvas.getBoundingClientRect();
+    const width = Math.max(1, rect.width);
+    const height = Math.max(1, rect.height);
+    if (width === viewW && height === viewH && nextDpr === dpr) return;
+    viewW = width;
+    viewH = height;
+    dpr = nextDpr;
+    canvas.width = Math.round(width * dpr);
+    canvas.height = Math.round(height * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     hide();
   }
@@ -150,6 +165,7 @@
   });
   window.addEventListener('pointermove', move, { passive: true });
   window.addEventListener('resize', resize, { passive: true });
+  new ResizeObserver(resize).observe(root);
   window.addEventListener('blur', hide);
   document.documentElement.addEventListener('pointerleave', hide);
   document.addEventListener('visibilitychange', () => {
