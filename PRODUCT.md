@@ -105,8 +105,10 @@ Hard limits, from `AGENTS.md` and reconfirmed here:
   inks. Bricolage Grotesque for titles, Literata for the reading column, DM Mono for
   meta. Fonts are self-hosted at build time. The frame may be playful; the reading column
   stays quiet. `quartz/styles/custom.scss` carries the skin.
-- No logo or favicon has been chosen. `quartz/static/` holds the pointer trail and the
-  OFL notices for Bricolage Grotesque, Literata, and DM Mono.
+- No logo has been chosen. The favicon is the S stamp: an ink square with a magenta S
+  and the magenta plate offset behind it, on paper. `quartz/static/icon.png` is the
+  512px source; `quartz/static/` also holds the pointer trail and the OFL notices for
+  Bricolage Grotesque, Literata, and DM Mono.
 
 ## Evidence on Hand
 

@@ -14,7 +14,8 @@ either here.
 
 A personal blog. The repository root **is** an Obsidian vault, and Quartz 5
 publishes the same Markdown files. There is no build here beyond the config
-and CI. The one runtime asset is the cursor trail, injected after the build.
+and CI. The runtime assets are the cursor trail, injected after the build, and
+the favicon, copied from `quartz/static/icon.png`.
 
 ## Quartz runs in CI only — never install it here
 
@@ -31,7 +32,7 @@ and CI. The one runtime asset is the cursor trail, injected after the build.
 - Only two paths under `quartz/` belong to this repository:
   `styles/custom.scss` and `static/`. The action copies those over Quartz's own
   before building. Anything else placed there is ignored. `static/` holds
-  `cursor-trail.js`.
+  `icon.png` and `cursor-trail.js`.
 - The action copies `static/` but cannot add a script tag to the generated
   pages. `deploy.yml` builds with `upload-pages-artifact: false`, runs
   `.github/scripts/inject-cursor-trail.mjs` over the output, then uploads the
@@ -45,6 +46,7 @@ about-me.md                                      → /blog/about-me
 articles/                   one file per post    → /blog/articles/<file>
 quartz.config.yaml          Quartz 5 config, extends: default
 quartz/styles/custom.scss   the Two-Ink Press skin
+quartz/static/icon.png         the S stamp favicon
 quartz/static/cursor-trail.js  the Offset pointer trail
 PRODUCT.md                  product truth, not published
 DESIGN.md                   visual system, not published
