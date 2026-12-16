@@ -7,7 +7,7 @@ A blog about software engineering, from a person who believes in making the worl
 
 Most of what I write is about the parts of software that no tutorial covers: where to draw boundaries between pieces of code, how state changes leak across a system, and why some abstractions cost more than they save.
 
-Contents
+## Contents
 
 - **[Thoughts on the Near Future Changes Caused by AI](/articles/thoughts-on-the-near-future-changes-caused-by-ai)** — 2026-12-13
 - **[Feedback Cycle – Proactive Cross Functional Code Quality Improvement](/articles/feedback-cycle-proactive-cross-functional-code-quality-improvement)** — 2024-07-14

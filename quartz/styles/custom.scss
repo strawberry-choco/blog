@@ -40,7 +40,7 @@ body {
 
 ::selection {
   background: var(--tertiary);
-  color: #fff;
+  color: var(--dark);
 }
 
 html[saved-theme="dark"] ::selection {
@@ -130,7 +130,9 @@ html[saved-theme="dark"] textarea {
 }
 
 .page[data-frame="full-width"] > #quartz-body > .center.full-width {
-  max-width: 1160px;
+  width: 100%;
+  box-sizing: border-box;
+  max-width: 1224px;
   min-width: 0;
   margin: 0 auto;
   padding: 0 2rem;
@@ -165,6 +167,7 @@ html[saved-theme="dark"] textarea {
 
 .page-header > header .page-title a {
   color: var(--dark);
+  font-weight: inherit;
   text-decoration: none;
 }
 
@@ -234,6 +237,15 @@ html[saved-theme="dark"] textarea {
 .page-header > header .search-button p {
   margin: 0;
   font: inherit;
+}
+
+.search-bar.prompt-input {
+  border-radius: 0;
+}
+
+.search-bar.prompt-input::placeholder {
+  color: var(--ink-muted);
+  opacity: 1;
 }
 
 .page-header > header svg {
@@ -434,6 +446,11 @@ body:not([data-slug="index"]) .page[data-frame="full-width"] .markdown-preview-v
 
 body[data-slug="index"] .page .markdown-preview-view p {
   max-width: 65ch;
+  line-height: 1.6;
+}
+
+body[data-slug="index"] .page .markdown-preview-view > .el-p:first-of-type p {
+  line-height: 1.5;
 }
 
 .markdown-preview-view h2 {
@@ -534,6 +551,7 @@ body:not([data-slug="index"]) .markdown-preview-view > .callout + .el-p > p::fir
 }
 
 .markdown-preview-view .callout-title {
+  padding: 0.35rem 0 0.45rem;
   font-family: var(--codeFont);
   font-size: 0.7rem;
   letter-spacing: 0.08em;
@@ -546,11 +564,18 @@ body:not([data-slug="index"]) .markdown-preview-view > .callout + .el-p > p::fir
   color: var(--darkgray);
 }
 
+.markdown-preview-view .callout-content > :last-child {
+  margin-bottom: 0;
+}
+
 .markdown-preview-view pre {
+  max-width: 100%;
+  box-sizing: border-box;
   margin: 1.4rem 0;
   padding: 0.9rem 1rem;
   border: 1px solid var(--dark);
   border-radius: 0;
+  overflow-x: auto;
   background: var(--ink-paper-2);
   font-family: var(--codeFont);
   font-size: 0.78rem;
@@ -575,6 +600,7 @@ body:not([data-slug="index"]) .markdown-preview-view > .callout + .el-p > p::fir
 
 .markdown-preview-view table {
   width: 100%;
+  max-width: 100%;
   margin: 1.5rem 0;
   border-collapse: collapse;
   font-size: 0.92rem;
@@ -599,7 +625,11 @@ body:not([data-slug="index"]) .markdown-preview-view > .callout + .el-p > p::fir
 }
 
 .markdown-preview-view img {
+  max-width: 100%;
+  height: auto;
+  box-sizing: border-box;
   border: 1px solid var(--lightgray);
+  border-radius: 0;
 }
 
 .markdown-preview-view hr {
@@ -617,7 +647,8 @@ body[data-slug="index"] .page .markdown-preview-view > .el-p:first-of-type {
   line-height: 1.5;
 }
 
-body[data-slug="index"] .page .markdown-preview-view > .el-p:nth-of-type(3) {
+body[data-slug="index"] .page .markdown-preview-view > .el-p:nth-of-type(3),
+body[data-slug="index"] .page .markdown-preview-view > .el-h2 {
   margin: 2.4rem 0 0;
   padding-bottom: 0.3rem;
   border-bottom: 4px solid var(--dark);
@@ -627,6 +658,19 @@ body[data-slug="index"] .page .markdown-preview-view > .el-p:nth-of-type(3) {
   line-height: 1;
   letter-spacing: -0.03em;
   text-transform: uppercase;
+}
+
+body[data-slug="index"] .page .markdown-preview-view > .el-h2 > h2 {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-family: var(--headerFont);
+  font-size: 2.5rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  color: var(--dark);
 }
 
 body[data-slug="index"] .page .markdown-preview-view ul {
@@ -677,6 +721,7 @@ body[data-slug="index"] .page .markdown-preview-view ul li > strong a {
 
 body[data-slug="index"] .page .markdown-preview-view ul li > strong a:hover {
   color: var(--ink-magenta-ink);
+  background: transparent;
   text-decoration: underline;
   text-decoration-thickness: 2px;
   text-underline-offset: 3px;
@@ -713,15 +758,12 @@ body[data-slug="index"] .page .markdown-preview-view > .el-p:last-of-type {
 
 /* ---------- footer ---------- */
 
-/* Quartz pins the footer to min-width/max-width: 100% at higher specificity
-   than this rule can reach, so the 1160px below is a ceiling it never hits.
-   With the default content-box, those 100% plus this padding make the footer
-   wider than the viewport and every page gains a horizontal scrollbar.
-   border-box makes the padding part of the 100%, which is the only change;
-   the strip still runs edge to edge. */
-#quartz-body > footer {
+/* align the footer to the 1160px content frame inside its 2rem gutters */
+.page > #quartz-body > footer {
   box-sizing: border-box;
-  max-width: 1160px;
+  min-width: 0;
+  width: 100%;
+  max-width: 1224px;
   margin: 0 auto;
   padding: 1.4rem 2rem 2rem;
   border-top: 1px solid var(--dark);
@@ -768,6 +810,37 @@ body[data-slug="index"] .page .markdown-preview-view > .el-p:last-of-type {
 .page[data-frame="full-width"] .center.full-width > .page-footer {
   display: none;
 }
+
+.page[data-frame="minimal"] > #quartz-body > .center.minimal {
+  width: 100%;
+  min-width: 0;
+  max-width: 620px;
+  margin: 0 auto;
+  padding: 4rem 2rem;
+  box-sizing: border-box;
+}
+
+.page[data-frame="minimal"] .center.minimal > article > h1 {
+  margin: 0 0 0.9rem;
+  font-family: var(--headerFont);
+  font-size: clamp(2.1rem, 4.6vw, 3.4rem);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  color: var(--dark);
+  text-shadow: 3px 2px 0 var(--tertiary), -2px -2px 0 var(--secondary);
+}
+
+.page[data-frame="minimal"] .center.minimal > article p {
+  margin: 0 0 1.2rem;
+  font-family: var(--bodyFont);
+  font-size: 1.2rem;
+  line-height: 1.7;
+  color: var(--darkgray);
+}
+
+.page[data-frame="minimal"] .center.minimal > article > a { color: var(--secondary); }
 
 /* ---------- responsive ---------- */
 
@@ -833,7 +906,7 @@ body[data-slug="index"] .page .markdown-preview-view > .el-p:last-of-type {
     font-size: 1.02rem;
   }
 
-  body[data-slug="index"] .page .markdown-preview-view > .el-p:nth-of-type(3) {
+  body[data-slug="index"] .page .markdown-preview-view > .el-h2 > h2 {
     font-size: 1.8rem;
   }
 
@@ -841,12 +914,43 @@ body[data-slug="index"] .page .markdown-preview-view > .el-p:last-of-type {
     columns: 1;
   }
 
-  #quartz-body > footer {
+  .page > #quartz-body > footer {
     padding: 1.2rem 1.25rem 1.6rem;
+  }
+
+  .page-header > header .search-button,
+  .page-header > header .darkmode {
+    min-height: 44px;
+  }
+
+  .page-header > header .darkmode {
+    width: 44px;
+    height: 44px;
+  }
+
+  .page[data-frame="default"] .explorer-toggle.mobile-explorer {
+    width: 44px;
+    height: 44px;
+  }
+
+  #quartz-body > footer a,
+  .breadcrumb-container a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  body[data-slug="index"] .page .markdown-preview-view ul li > strong a {
+    display: block;
+    padding: 0.8rem 0;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
   * {
     transition-duration: 0.001ms !important;
     animation-duration: 0.001ms !important;

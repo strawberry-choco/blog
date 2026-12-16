@@ -81,6 +81,12 @@ plugins:
   - source: "@quartz-community/graph"
     enabled: false
 
+  # No article uses math. The default LaTeX plugin still injects KaTeX CSS and
+  # copy-tex from cdn.jsdelivr.net on every page; disable it rather than ship a
+  # third-party script the site never uses.
+  - source: "@quartz-community/latex"
+    enabled: false
+
   # Frontmatter `date` is read as the *created* date; the *modified* date comes
   # from git, and the "migrate to use quartz" commit touched every article, so
   # all six share 2026-12-01. Lists sort by defaultDateType (default: modified),
